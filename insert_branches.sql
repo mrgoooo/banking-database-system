@@ -1,0 +1,10 @@
+insert into Branches (branch_id, name, phone, adress_address_id) values (1, 'Mitchell, Gorczany and Bosco', '74815', 6);
+insert into Branches (branch_id, name, phone, adress_address_id) values (2, 'Cronin, Mueller and Mosciski', '38', 7);
+insert into Branches (branch_id, name, phone, adress_address_id) values (3, 'Ruecker and Sons', '549', 6);
+insert into Branches (branch_id, name, phone, adress_address_id) values (4, 'Cremin Group', '947', 4);
+insert into Branches (branch_id, name, phone, adress_address_id) values (5, 'Bayer-Rohan', '3', 3);
+insert into Branches (branch_id, name, phone, adress_address_id) values (6, 'Welch-Ondricka', '22480', 2);
+insert into Branches (branch_id, name, phone, adress_address_id) values (7, 'Kozey, Stehr and Gerhold', '2929', 4);
+insert into Branches (branch_id, name, phone, adress_address_id) values (8, 'Johnson, Mills and Bradtke', '0', 4);
+insert into Branches (branch_id, name, phone, adress_address_id) values (9, 'Pfannerstill, Cassin and Reynolds', '3305', 7);
+insert into Branches (branch_id, name, phone, adress_address_id) values (10, 'Rempel Group', '7225', 4);
