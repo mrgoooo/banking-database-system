@@ -1,0 +1,11 @@
+insert into Branches (branch_id, name, phone, adress_address_id) values (1, 'Oddział Praga', '748154648', 6);
+insert into Branches (branch_id, name, phone, adress_address_id) values (2, 'Oddział Kielce', '3864894649', 7);
+insert into Branches (branch_id, name, phone, adress_address_id) values (3, 'Oddział Łóź', '549498765', 6);
+insert into Branches (branch_id, name, phone, adress_address_id) values (4, 'Oddział główny', '947649875', 4);
+insert into Branches (branch_id, name, phone, adress_address_id) values (5, 'Oddział Zakopane', '364987231', 3);
+insert into Branches (branch_id, name, phone, adress_address_id) values (6, 'Oddział Kraków', '224803469', 2);
+insert into Branches (branch_id, name, phone, adress_address_id) values (7, 'Oddział Szczecin', '292931645', 4);
+insert into Branches (branch_id, name, phone, adress_address_id) values (8, 'Oddział Wąchock', '692137420', 4);
+insert into Branches (branch_id, name, phone, adress_address_id) values (9, 'Oddział Odra', '330564978', 7);
+insert into Branches (branch_id, name, phone, adress_address_id) values (10, 'Oddział Wisła', '722564978', 4);
+commit;

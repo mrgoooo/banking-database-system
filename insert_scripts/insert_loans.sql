@@ -98,3 +98,4 @@ insert into loans (loan_id, amount, intrest_rate, loan_term, start_date, monthly
 insert into loans (loan_id, amount, intrest_rate, loan_term, start_date, monthly_payment, clients_client_id) values (98, 70759, 0.04, '28/1/2023', '30/10/2000', 261.26, 8);
 insert into loans (loan_id, amount, intrest_rate, loan_term, start_date, monthly_payment, clients_client_id) values (99, 982511, 0.23, '11/5/2020', '15/4/2007', 6173.37, 80);
 insert into loans (loan_id, amount, intrest_rate, loan_term, start_date, monthly_payment, clients_client_id) values (100, 651996, 0.09, '13/7/2021', '15/9/2012', 6068.56, 77);
+commit;

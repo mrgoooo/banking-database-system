@@ -98,3 +98,4 @@ insert into Adress (address_id, street, home_number, apartment_number, city, pos
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (98, 'Green Ridge', '89', 49, 'Donan', '06-729');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (99, 'Manufacturers', '0058', 15, 'Topolovgrad', '46-315');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (100, 'Jay', '2', 22, 'Kibondo', '00-615');
+commit;
