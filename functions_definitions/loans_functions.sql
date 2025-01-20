@@ -17,7 +17,7 @@ BEGIN
     SELECT COUNT(*)
     INTO v_payment_count
     FROM transactions
-    WHERE loan_id = p_loan_id
+    WHERE loans_loan_id = p_loan_id
       AND transaction_type = 'loan payment';
 
     -- Calculate the due date based on the number of payments

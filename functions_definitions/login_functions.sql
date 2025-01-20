@@ -50,7 +50,7 @@ END;
 
 CREATE OR REPLACE PACKAGE PasswordResetControl AS
     PROCEDURE ResetPassword(p_username VARCHAR2, p_new_password_hash VARCHAR2);
-    PROCEDURE ResetLockedPasswordByEmployee(p_username VARCHAR2, p_new_password_hash VARCHAR2, p_employee_id INTEGER);
+    PROCEDURE ResetLockedPassword(p_username VARCHAR2, p_new_password_hash VARCHAR2, p_employee_id INTEGER);
     PROCEDURE AllowPasswordChange;
     PROCEDURE DisallowPasswordChange;
     g_allow_password_change BOOLEAN := FALSE;
@@ -71,9 +71,11 @@ CREATE OR REPLACE PACKAGE BODY PasswordResetControl AS
 
     PROCEDURE ResetPassword(p_username VARCHAR2, p_new_password_hash VARCHAR2) IS
         v_current_password_hash VARCHAR2(100);
+        v_user_count INTEGER;
     BEGIN
         -- Check if the username exists
-        IF (SELECT COUNT(*) FROM logins WHERE username = p_username) = 0 THEN
+        SELECT COUNT(*) INTO v_user_count FROM logins WHERE username = p_username;
+        IF v_user_count = 0 THEN
             RAISE_APPLICATION_ERROR(-20001, 'Username not found.');
         END IF;
 
@@ -105,7 +107,7 @@ CREATE OR REPLACE PACKAGE BODY PasswordResetControl AS
                 RAISE_APPLICATION_ERROR(-20002, 'Failed to update password.');
             END IF;
         END IF;
-    END ResetPasswordByClient;
+    END ResetPassword;
 
     PROCEDURE ResetLockedPassword(p_username VARCHAR2, p_new_password_hash VARCHAR2, p_employee_id INTEGER) IS
         v_current_password_hash VARCHAR2(60);
@@ -146,7 +148,7 @@ CREATE OR REPLACE PACKAGE BODY PasswordResetControl AS
         IF SQL%ROWCOUNT = 0 THEN
             RAISE_APPLICATION_ERROR(-20002, 'Failed to update password.');
         END IF;
-    END ResetLockedPasswordByEmployee;
+    END ResetLockedPassword;
 
 END PasswordResetControl;
 /

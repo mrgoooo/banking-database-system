@@ -58,7 +58,7 @@ CREATE TABLE clients (
     phone                 VARCHAR2(12 CHAR) NOT NULL,
     pesel                 VARCHAR2(11 CHAR) NOT NULL,
     adress_address_id     INTEGER,
-    logins_login_id       INTEGER NOT NULL,
+    logins_login_id       INTEGER,
     employees_employee_id INTEGER NOT NULL
 );
 

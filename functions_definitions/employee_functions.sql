@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION GetEmployeeFullName(p_employee_id INTEGER) RETURN VARCHAR2 IS
     v_full_name VARCHAR2(100);
 BEGIN
-    SELECT first_name || ' ' || last_name INTO v_full_name
+    SELECT name || ' ' || surname INTO v_full_name
     FROM employees
     WHERE employee_id = p_employee_id;
 
