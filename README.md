@@ -1,93 +1,123 @@
-# BD1 Bank
+# BD1_24Z_Projekt_Z17 - Prosty Sytem Bankowy
+
+## Cel projektu
+Celem projektu było zaprojektowanie i wdrożenie prostego systemu bazodanowego, który umożliwia przechowywanie i zarządzanie danymi małego banku. System miał być funkcjonalny, wygodny w obsłudze oraz zapewniać szybki dostęp do danych. Całość została zrealizowana przy użyciu Oracle SQL/ Projekt uwzględniał podstawowe potrzeby banku, takie jak obsługa klientów, kont, transakcji, kart płatniczych oraz pożyczek.
 
 
+## Analiza rozwiązania bazy danych
+ ### Mocne strony:
+- Relacyjny model danych: Struktura opiera się na dobrze zdefiniowanych relacjach między tabelami z użyciem kluczy obcych, co gwarantuje integralność danych.
+- Kompleksowość: Uwzględniono kluczowe elementy systemu bankowego, takie jak konta, karty, pożyczki i transakcje.
+- Bezpieczeństwo: Hasła w tabeli logins przechowywane są w formie zahaszowanej (password_hash).
+- Modularność: Struktura bazy jest elastyczna i pozwala na łatwą rozbudowę o nowe funkcjonalności.
+### Słabe strony:
+- Brak obsługi wielowalutowości: Tabela transactions oraz accounts nie uwzględniają pola dla waluty, co ogranicza użyteczność w przypadku kont międzynarodowych.
+### Możliwości ulepszeń:
+- Wydzielenie tabeli dla danych adresowych w celu ich lepszej normalizacji.
+- Dodanie obsługi wielowalutowości poprzez pole currency w tabelach accounts i transactions.
+- Implementacja dodatkowych ograniczeń na poziomie bazy (np. unikalność email w tabeli clients).
+### Wnioski:
+Baza danych dobrze spełnia swoje zadanie w prostym systemie bankowym, ale można ją ulepszyć, aby lepiej radziła sobie z większą ilością danych lub z większym bankiem.
 
-## Getting started
+## Opis implementacji
+### Schemat ER
+![alt text](ER.png)
+### Schemat relacyjny
+![alt text](relational.png)
+### Opis tabel
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- **accounts** – Przechowuje informacje o kontach klientów, takie jak numer konta, saldo, data utworzenia i status konta.
+- **adress** – Zawiera dane adresowe, w tym ulicę, numer domu, numer mieszkania, miasto i kod pocztowy.
+- **branches** – Przechowuje informacje o oddziałach banku, takie jak nazwa, numer telefonu oraz powiązanie z adresem.
+- **cards** – Rejestruje dane o kartach płatniczych, w tym numer karty, datę wygaśnięcia oraz kod CVV.
+- **clients** – Zawiera dane klientów, takie jak imię, nazwisko, adres e-mail, numer telefonu i PESEL.
+- **employees** – Przechowuje dane pracowników banku, w tym ich imiona, nazwiska oraz przypisanie do oddziałów.
+- **loans** – Rejestruje informacje o pożyczkach, takie jak kwota, oprocentowanie, okres spłaty i miesięczna rata.
+- **login_history** – Zawiera historię logowań użytkowników z informacjami o dacie, adresie IP i statusie logowania.
+- **logins** – Przechowuje dane logowania klientów, w tym nazwę użytkownika i hasz hasła.
+- **transactions** – Rejestruje szczegóły transakcji, takie jak typ, kwota, data, opis oraz powiązanie z kontami, kartami i pożyczkami.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### Opis relacji między tableami
+- **accounts → clients** – Konto jest przypisane do jednego klienta.
+- **branches → adress** – Oddział jest powiązany z jednym adresem.
+- **cards → accounts** – Karta jest przypisana do konta.
+- **clients → adress** – Klient ma przypisany jeden adres.
+- **clients → employees** – Klient jest przypisany do pracownika.
+- **clients → logins** – Klient ma jeden login.
+- **employees → branches** – Pracownik jest przypisany do oddziału.
+- **loans → clients** – Pożyczka jest przypisana do klienta.
+- **login_history → logins** – Historia logowania dotyczy jednego logowania.
+- **logins → clients** – Login należy do jednego klienta.
+- **transactions → accounts** – Transakcja jest powiązana z kontem nadawcy i odbiorcy.
+- **transactions → cards** – Transakcja może dotyczyć karty.
+- **transactions → loans** – Transakcja może dotyczyć pożyczki.
 
-## Add your files
+### Opis funkcji i procedur
+- **SummarizeTransactions(p_client_id INTEGER)**: Podsumowuje transakcje klienta w ostatnim miesiącu, obliczając całkowite wydatki, dochody, dochód netto, liczbę transakcji oraz najczęściej używany typ transakcji.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+- **HowLongFromLastLogin(p_login_id INTEGER)**: Zwraca czas (w minutach) od ostatniego logowania użytkownika.
 
-```
-cd existing_repo
-git remote add origin https://gitlab-stud.elka.pw.edu.pl/mmatias/bd1-bank.git
-git branch -M main
-git push -uf origin main
-```
+- **UsernameExists(p_username VARCHAR2)**: Sprawdza, czy dany username już istnieje w systemie.
 
-## Integrate with your tools
+- **IsPasswordHashValid(p_username VARCHAR2, p_password_hash VARCHAR2)**: Sprawdza, czy hash hasła podany przez użytkownika jest prawidłowy w porównaniu do przechowywanego w systemie.
 
-- [ ] [Set up project integrations](https://gitlab-stud.elka.pw.edu.pl/mmatias/bd1-bank/-/settings/integrations)
+- **UpdateUsername(p_old_username VARCHAR2, p_new_username VARCHAR2)**: Aktualizuje username użytkownika, sprawdzając, czy stary istnieje i czy nowy jest unikalny.
 
-## Collaborate with your team
+- **PasswordResetControl (Package)**: Pakiet kontrolujący operacje związane z resetowaniem haseł, w tym umożliwiający lub blokujący zmianę hasła, oraz procedury resetowania hasła użytkownika i zablokowanego loginu.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+- **AddInterestIfPaymentDelayed(p_loan_id INTEGER)**: Dodaje odsetki do pożyczki, jeśli płatność została opóźniona, obliczając należne odsetki za każdy dzień opóźnienia.
 
-## Test and Deploy
+- **GetEmployeeFullName(p_employee_id INTEGER)**: Zwraca pełne imię i nazwisko pracownika na podstawie jego ID.
 
-Use the built-in continuous integration in GitLab.
+- **CalculateEmployeeBonus(p_employee_id INTEGER)**: Oblicza bonus pracownika na podstawie transakcji przeprowadzonych przez jego klientów w ostatnim miesiącu.
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+- **ChangeEmployeeBranch(p_employee_id INTEGER, p_branch_id INTEGER)**: Zmienia oddział pracownika tylko wtedy, gdy nie ma przypisanych klientów.
 
-***
+- **GetClientFullName(p_client_id INTEGER)**: Zwraca pełne imię i nazwisko klienta na podstawie jego ID.
 
-# Editing this README
+- **GetClientAccounts(p_client_id INTEGER)**: Zwraca listę kont przypisanych do klienta.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+- **GetClientCards(p_client_id INTEGER)**: Zwraca listę kart przypisanych do klienta.
 
-## Suggestions for a good README
+- **GetClientLoans(p_client_id INTEGER)**: Zwraca listę pożyczek przypisanych do klienta.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+- **GetClientBirthDate(p_client_id INTEGER)**: Zwraca datę urodzenia klienta na podstawie jego numeru PESEL.
 
-## Name
-Choose a self-explaining name for your project.
+- **CheckPeselLegalAge(p_pesel VARCHAR2)**: Sprawdza, czy klient ma legalny wiek (18 lat lub więcej) na podstawie numeru PESEL.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+- **GetClientGender(p_client_id INTEGER)**: Zwraca płeć klienta na podstawie jego numeru PESEL.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+- **CheckPeselChecksum(p_pesel VARCHAR2)**: Sprawdza, czy numer PESEL jest poprawny pod względem sumy kontrolnej.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- **GetFullAddress(p_address_id INTEGER)**: Zwraca pełny adres na podstawie ID adresu.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+- **GetTotalBalance(p_client_id INTEGER)**: Zwraca całkowity stan konta klienta, sumując saldo wszystkich jego kont.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Opis wyzwalaczy
+- **CheckTransactionConstraints** – Wyzwalacz sprawdza poprawność danych przed wstawieniem lub aktualizowaniem rekordów w tabeli transactions. W zależności od typu transakcji (np. karta, płatność pożyczki, depozyt, przelew wewnętrzny/zewnętrzny), sprawdza, które pola muszą być puste lub wypełnione. Jeśli warunki są naruszone, generuje błąd.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+- **AfterInsertFailVerification** – Po dodaniu rekordu w tabeli login_history (np. po nieudanym logowaniu) wyzwalacz liczy liczbę kolejnych nieudanych prób logowania. Jeśli użytkownik osiągnie 3 nieudane próby, konto jest zablokowane.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+- **BeforeInsertLogin** – Przed dodaniem nowego loginu w tabeli logins wyzwalacz sprawdza, czy w bazie nie istnieje już login o podanej nazwie użytkownika. Jeśli istnieje, zgłasza błąd.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+- **AfterInsertOrUpdateLogin** – Po dodaniu lub zaktualizowaniu rekordu w tabeli logins wyzwalacz wstawia nowy rekord do tabeli login_history, zapisując dane logowania (data, adres IP, status).
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+- **PreventDirectPasswordUpdate** – Przed aktualizacją kolumny password_hash w tabeli logins wyzwalacz sprawdza, czy zmiana hasła jest dozwolona. Jeśli nie, generuje błąd, nakazując użycie odpowiedniej procedury do zmiany hasła.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+- **BeforeInsertClient** – Przed dodaniem nowego klienta w tabeli clients wyzwalacz sprawdza, czy numer PESEL jest unikalny. Jeśli numer już istnieje, generuje błąd.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+- **BeforeInsertOrUpdateClientPhone** – Przed dodaniem lub zaktualizowaniem rekordu w tabeli clients wyzwalacz sprawdza, czy numer telefonu jest w poprawnym formacie (9 cyfr).
 
-## License
-For open source projects, say how it is licensed.
+- **BeforeInsertOrUpdateClientEmail** – Przed dodaniem lub zaktualizowaniem rekordu w tabeli clients wyzwalacz sprawdza, czy adres e-mail jest w poprawnym formacie.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- **BeforeInsertOrUpdateClientPesel** – Przed dodaniem lub zaktualizowaniem rekordu w tabeli clients wyzwalacz sprawdza, czy numer PESEL jest poprawny (za pomocą funkcji CheckPeselChecksum).
+
+- **BeforeInsertOrUpdateClientAge** – Przed dodaniem lub zaktualizowaniem rekordu w tabeli clients wyzwalacz sprawdza, czy klient ma co najmniej 18 lat, wykorzystując funkcję CHECKPESELLEGALAGE.
+
+- **CheckAndUpdateLoanInterest** – Po dodaniu rekordu w tabeli transactions (w przypadku płatności pożyczki) wyzwalacz aktualizuje kwotę pożyczki w tabeli loans i uruchamia procedurę do naliczania odsetek, jeśli płatność jest opóźniona.
+
+- **UpdateAccountBalancesAfterTransaction** – Po dodaniu rekordu w tabeli transactions wyzwalacz aktualizuje saldo konta, uwzględniając różne rodzaje transakcji: płatności kartą, przelewy wewnętrzne, wypłaty, depozyty i przelewy zewnętrzne.
+
+## Autorzy
+- ***Michał Dobrowolski***
+- ***Maciej Matias***
