@@ -7,22 +7,23 @@ END;
 /
 
 
-CREATE OR REPLACE FUNCTION IsPasswordHashValid(p_username VARCHAR2, p_password_hash VARCHAR2) RETURN NUMBER IS
+CREATE OR REPLACE FUNCTION IsPasswordHashValid(p_username VARCHAR2, p_password_hash VARCHAR2) RETURN VARCHAR2 IS
     v_stored_hash VARCHAR2(100);
-    v_is_valid NUMBER := 0; -- 0 for FALSE, 1 for TRUE
+    v_is_valid VARCHAR2(100) := 0; -- 0 for FALSE, 1 for TRUE
 BEGIN
     BEGIN
         SELECT password_hash INTO v_stored_hash FROM logins WHERE username = p_username;
         IF v_stored_hash = p_password_hash THEN
-            v_is_valid := 1;
+            v_is_valid := v_stored_hash;
         END IF;
     EXCEPTION
         WHEN NO_DATA_FOUND THEN
-            v_is_valid := 0;
+            v_is_valid :='wrong';
     END;
     RETURN v_is_valid;
 END;
 /
+
 
 CREATE OR REPLACE PROCEDURE UpdateUsername(p_old_username VARCHAR2, p_new_username VARCHAR2) IS
 BEGIN
