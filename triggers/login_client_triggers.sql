@@ -16,6 +16,12 @@ BEGIN
 END;
 /
 
+
+CREATE SEQUENCE login_history_seq
+START WITH 1
+INCREMENT BY 1
+NOCACHE
+NOCYCLE;
 -- Adding a new record to the login_history table after inserting or updating a record in the logins table
 CREATE OR REPLACE TRIGGER AfterInsertOrUpdateLogin
 AFTER INSERT OR UPDATE ON logins
@@ -36,6 +42,10 @@ BEGIN
     END IF;
 END;
 /
+
+---------------
+--- CLIENTS ---
+---------------
 
 -- Checking if the PESEL number is unique before inserting a new client
 CREATE OR REPLACE TRIGGER BeforeInsertClient
@@ -87,7 +97,7 @@ CREATE OR REPLACE TRIGGER BeforeInsertOrUpdateClientAge
 BEFORE INSERT OR UPDATE ON clients
 FOR EACH ROW
 BEGIN
-    IF NOT CheckClientAge(:NEW.date_of_birth) THEN
+    IF NOT CHECKPESELLEGALAGE(:NEW.pesel) THEN
         RAISE_APPLICATION_ERROR(-20003, 'Client must be at least 18 years old.');
     END IF;
 END;

@@ -18,7 +18,7 @@ insert into Adress (address_id, street, home_number, apartment_number, city, pos
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (18, 'Northport', '73', 49, 'Jianghua', '74-422');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (19, 'Fallview', '9985', 17, 'Drohobych', '65-244');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (20, 'Prairieview', '9975', 4, 'Panyingkiran', '98-649');
-insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (21, 'Talmadge', '2', 22, 'Selebi-Phikwe', '97-999');
+insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (21, 'Talmadge', '2', 22, 'Kraków', '97-999');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (22, 'Fairfield', '784', 52, 'Zhangpu', '27-652');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (23, 'Warbler', '4107', 75, 'Chile Chico', '80-966');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (24, 'Blaine', '69', 38, 'Longtang', '51-815');
@@ -28,7 +28,7 @@ insert into Adress (address_id, street, home_number, apartment_number, city, pos
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (28, 'Forest Dale', '9', 18, 'Oepula', '42-285');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (29, 'Carioca', '2873', 56, 'Yermolayevo', '87-759');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (30, 'Oriole', '4', 69, 'Ampasimanolotra', '48-781');
-insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (31, 'Karstens', '219', 38, 'Calidñgan', '36-152');
+insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (31, 'Karstens', '219', 38, 'Kraków', '36-152');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (32, 'Canary', '701', 23, 'Aldergrove', '77-185');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (33, 'Schmedeman', '403', null, 'Picoto', '12-367');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (34, 'American', '69', 36, 'Muḩambal', '32-267');
@@ -37,7 +37,7 @@ insert into Adress (address_id, street, home_number, apartment_number, city, pos
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (37, 'Thackeray', '2', 56, 'Parada de Pinhão', '78-587');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (38, 'Warner', '43220', 96, 'Los Angeles', '94-100');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (39, 'Valley Edge', '00624', 61, 'Maple Plain', '32-215');
-insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (40, 'Morningstar', '59', 64, 'Steinkjer', '81-024');
+insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (40, 'Morningstar', '59', 64, 'Warszawa', '81-024');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (41, 'Meadow Valley', '076', 16, 'Ostrowsko', '30-357');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (42, 'Carberry', '92981', 57, 'Kampunglistrik', '56-135');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (43, 'Moose', '3', 22, 'Guebwiller', '72-618');
@@ -45,10 +45,10 @@ insert into Adress (address_id, street, home_number, apartment_number, city, pos
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (45, 'Clyde Gallagher', '36350', 90, 'Ciduren', '50-052');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (46, 'Quincy', '0', null, 'Baltimore', '33-831');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (47, 'Forest', '4704', 70, 'Wanrongjiang', '47-849');
-insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (48, 'Sundown', '257', 64, 'Sillamäe', '15-199');
+insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (48, 'Sundown', '257', 64, 'Warszawa', '15-199');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (49, 'Dapin', '5670', 2, 'Golubinci', '74-327');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (50, 'Hansons', '18', 67, 'Rochefort', '30-660');
-insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (51, 'Clyde Gallagher', '2', 29, 'Izlake', '03-699');
+insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (51, 'Clyde Gallagher', '2', 29, 'Warszawa', '03-699');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (52, '8th', '801', 64, 'Danao', '01-163');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (53, 'Colorado', '4', 20, 'Mberubu', '13-882');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (54, 'Lindbergh', '6035', 36, 'Orahovica Donja', '00-751');
@@ -60,7 +60,7 @@ insert into Adress (address_id, street, home_number, apartment_number, city, pos
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (60, 'Forest', '47', 1, 'Haitang', '91-526');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (61, 'Old Shore', '24395', 88, 'Jindaoxia', '48-509');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (62, 'Colorado', '26709', 83, 'Blang Dalam', '17-981');
-insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (63, 'Sunnyside', '96', 37, 'Szczaniec', '49-996');
+insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (63, 'Sunnyside', '96', 37, 'Warszawa', '49-996');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (64, 'Raven', '557', 71, 'Chư Ty', '03-578');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (65, 'Ruskin', '16', 38, 'Arrën', '33-695');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (66, 'Claremont', '4', 9, 'Buenavista', '84-308');
@@ -70,7 +70,7 @@ insert into Adress (address_id, street, home_number, apartment_number, city, pos
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (70, 'Buhler', '86054', 97, 'Qingtang', '32-228');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (71, 'Kingsford', '4', 52, 'Columbus', '07-768');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (72, 'Carioca', '42799', 23, 'Huilongshan', '27-046');
-insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (73, 'Lake View', '5935', 58, 'Mahdalynivka', '36-993');
+insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (73, 'Lake View', '5935', 58, 'Warszawa', '36-993');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (74, 'Commercial', '417', null, 'Poitiers', '96-791');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (75, 'Stephen', '194', 50, 'Couço', '33-158');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (76, 'Bartelt', '8102', 78, 'Chonglou', '23-061');
@@ -81,7 +81,7 @@ insert into Adress (address_id, street, home_number, apartment_number, city, pos
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (81, 'Continental', '75019', 62, 'Dagang', '53-900');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (82, 'American', '89', 96, 'Březová', '69-577');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (83, 'Westend', '14', 70, 'Nyala', '39-902');
-insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (84, 'Haas', '62390', null, 'Wanghu', '40-135');
+insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (84, 'Haas', '62390', null, 'Warszawa', '40-135');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (85, 'Larry', '2', 70, 'Sete Lagoas', '77-663');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (86, 'West', '69', 14, 'Mevo horon', '50-629');
 insert into Adress (address_id, street, home_number, apartment_number, city, postal_code) values (87, 'Sundown', '86111', 87, 'Retreat', '84-331');
