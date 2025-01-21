@@ -6,23 +6,40 @@ BEGIN
 END;
 /
 
-
-CREATE OR REPLACE FUNCTION IsPasswordHashValid(p_username VARCHAR2, p_password_hash VARCHAR2) RETURN VARCHAR2 IS
+CREATE OR REPLACE FUNCTION IsPasswordHashValid(p_username VARCHAR2, p_password_hash VARCHAR2) 
+RETURN NUMBER 
+IS
     v_stored_hash VARCHAR2(100);
-    v_is_valid VARCHAR2(100) := 0; -- 0 for FALSE, 1 for TRUE
+    v_client_id NUMBER := 0;
 BEGIN
     BEGIN
-        SELECT password_hash INTO v_stored_hash FROM logins WHERE username = p_username;
+        SELECT password_hash, clients_client_id 
+        INTO v_stored_hash, v_client_id 
+        FROM logins 
+        WHERE username = p_username;
+
         IF v_stored_hash = p_password_hash THEN
-            v_is_valid := v_stored_hash;
+            RETURN v_client_id;
+        ELSE
+            v_client_id := 0;
         END IF;
+
     EXCEPTION
         WHEN NO_DATA_FOUND THEN
-            v_is_valid :='wrong';
+            RETURN 0;
     END;
-    RETURN v_is_valid;
+    RETURN v_client_id;
 END;
 /
+
+DECLARE
+    result NUMBER;
+BEGIN
+    result := IsPasswordHashValid('xcourtenay0', '$2a$04$c3JZC507Pgx9NdtceBs1gOsQcsLwTtoCAyGApX441Xa9h4BZ6J61i');
+    DBMS_OUTPUT.PUT_LINE('Result: ' || result);
+END;
+/
+
 
 
 CREATE OR REPLACE PROCEDURE UpdateUsername(p_old_username VARCHAR2, p_new_username VARCHAR2) IS
