@@ -1,5 +1,5 @@
-import React, {useState, useEffect} from "react";
-import { useNavigate} from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 function Home() {
   const navigate = useNavigate();
 
@@ -8,13 +8,11 @@ function Home() {
     navigate("./login"); // Nawigacja na stronę logowania
   };
 
-
-
   return (
     <div className="h-screen flex flex-col">
       <div className="bg-slate-700 w-full h-12 flex items-center space-x-4">
         <p className="text-lg ml-3 px-3 text-slate-200 bg-slate-800 border rounded-md border-slate-800">
-          DB
+          DB==&gt;
         </p>
         <div className="flex-auto w-14"></div>
         <div>

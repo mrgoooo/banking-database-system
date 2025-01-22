@@ -23,6 +23,7 @@ function Login() {
 
       const data = await response.json();
 
+      // Wyświetlenie wiadomości zwrotnej
       setMessage(
         `Serwer odpowiedział: ${data.message}. Twój adres IP to: ${data.userIP}`
       );
@@ -35,7 +36,7 @@ function Login() {
   const navigate = useNavigate();
 
   const goToLogin = () => {
-    navigate("./userboard");
+    navigate("./userboard"); // Nawigacja na stronę logowania
   };
 
   const handleLogin = async () => {
@@ -65,12 +66,13 @@ function Login() {
   };
 
   function handleLoginChange(e) {
-    const value = e.target.value;
-    setLogin(value);
+    const value = e.target.value; // Pobierz bieżącą wartość pola input
+    setLogin(value); // Zaktualizuj stan login
 
     if (value.length === 0) {
-      setWrongPassword("False");
-      console.log("Wrong password:", "False");
+      // Sprawdź bieżącą długość wartości
+      setWrongPassword("False"); // Ustaw stan dla wrongPassword
+      console.log("Wrong password:", "False"); // Wypisz wartość w konsoli
     }
   }
 
@@ -101,13 +103,13 @@ function Login() {
           ></input>
           <div>
             <input
-              onChange={handlePasswordChange}
+              onChange={handlePasswordChange} // Zmiana zmiennej `password`
               type="password"
               placeholder="Wpisz hasło..."
               className={`appearance-none border-2 rounded w-full py-2 px-4 leading-tight focus:outline-none  bg-gray-200 ${
                 wrongPassword == "True"
-                  ? "border-red-600 focus:border-red-600"
-                  : "border-gray-200 text-gray-700 focus:border-slate-700"
+                  ? "border-red-600 focus:border-red-600" // Styl, gdy hasło ma 8+ znaków
+                  : "border-gray-200 text-gray-700 focus:border-slate-700" // Domyślny styl
               }`}
             />
             <p className="mt-2 text-sm text-gray-500">
