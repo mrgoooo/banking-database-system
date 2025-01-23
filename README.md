@@ -1,29 +1,57 @@
 # BD1_24Z_Projekt_Z17 - Prosty Sytem Bankowy
 
 ## Cel projektu
+
 Celem projektu było zaprojektowanie i wdrożenie prostego systemu bazodanowego, który umożliwia przechowywanie i zarządzanie danymi małego banku. System miał być funkcjonalny, wygodny w obsłudze oraz zapewniać szybki dostęp do danych. Całość została zrealizowana przy użyciu Oracle SQL/ Projekt uwzględniał podstawowe potrzeby banku, takie jak obsługa klientów, kont, transakcji, kart płatniczych oraz pożyczek.
 
-
 ## Analiza rozwiązania bazy danych
- ### Mocne strony:
+
+### Mocne strony:
+
 - Relacyjny model danych: Struktura opiera się na dobrze zdefiniowanych relacjach między tabelami z użyciem kluczy obcych, co gwarantuje integralność danych.
 - Kompleksowość: Uwzględniono kluczowe elementy systemu bankowego, takie jak konta, karty, pożyczki i transakcje.
 - Bezpieczeństwo: Hasła w tabeli logins przechowywane są w formie zahaszowanej (password_hash).
 - Modularność: Struktura bazy jest elastyczna i pozwala na łatwą rozbudowę o nowe funkcjonalności.
+
 ### Słabe strony:
+
 - Brak obsługi wielowalutowości: Tabela transactions oraz accounts nie uwzględniają pola dla waluty, co ogranicza użyteczność w przypadku kont międzynarodowych.
+
 ### Możliwości ulepszeń:
+
 - Wydzielenie tabeli dla danych adresowych w celu ich lepszej normalizacji.
 - Dodanie obsługi wielowalutowości poprzez pole currency w tabelach accounts i transactions.
 - Implementacja dodatkowych ograniczeń na poziomie bazy (np. unikalność email w tabeli clients).
+
 ### Wnioski:
+
 Baza danych dobrze spełnia swoje zadanie w prostym systemie bankowym, ale można ją ulepszyć, aby lepiej radziła sobie z większą ilością danych lub z większym bankiem.
 
+```
+BD1_24Z_Projekt_Z17/
+├─ triggers/            --> Definicje wywzalaczy wraz ze skryptem
+|                            |-> pozwalającym skompilować wszystkie na raz
+├─ functions/           --> Definicje funkcji wraz ze skryptem
+|                            |-> pozwalającym skompilować wszystkie na raz
+├─ backend_frontend/    --> Aplikacja internetowa prezentująca wykorzystanie bazy danych
+├─ insert_scripts/      --> Skrypty do załadowania bazy danych
+├─ images/              --> Zrzuty ekranu z aplikacji internetowej
+├─ create_db.sql        --> Skrypt DDL tworzący bazę danych
+├─ ER.png               --> Schemat encyjny
+├─ Relational.png       --> Schemat relacyjny
+├─ tests/               --> Skrypty testujące/pokazujące działanie bazy danych
+```
+
 ## Opis implementacji
+
 ### Schemat ER
+
 ![alt text](ER.png)
+
 ### Schemat relacyjny
+
 ![alt text](relational.png)
+
 ### Opis tabel
 
 - **accounts** – Przechowuje informacje o kontach klientów, takie jak numer konta, saldo, data utworzenia i status konta.
@@ -38,6 +66,7 @@ Baza danych dobrze spełnia swoje zadanie w prostym systemie bankowym, ale możn
 - **transactions** – Rejestruje szczegóły transakcji, takie jak typ, kwota, data, opis oraz powiązanie z kontami, kartami i pożyczkami.
 
 ### Opis relacji między tableami
+
 - **accounts → clients** – Konto jest przypisane do jednego klienta.
 - **branches → adress** – Oddział jest powiązany z jednym adresem.
 - **cards → accounts** – Karta jest przypisana do konta.
@@ -53,6 +82,7 @@ Baza danych dobrze spełnia swoje zadanie w prostym systemie bankowym, ale możn
 - **transactions → loans** – Transakcja może dotyczyć pożyczki.
 
 ### Opis funkcji i procedur
+
 - **SummarizeTransactions(p_client_id INTEGER)**: Podsumowuje transakcje klienta w ostatnim miesiącu, obliczając całkowite wydatki, dochody, dochód netto, liczbę transakcji oraz najczęściej używany typ transakcji.
 
 - **HowLongFromLastLogin(p_login_id INTEGER)**: Zwraca czas (w minutach) od ostatniego logowania użytkownika.
@@ -94,6 +124,7 @@ Baza danych dobrze spełnia swoje zadanie w prostym systemie bankowym, ale możn
 - **GetTotalBalance(p_client_id INTEGER)**: Zwraca całkowity stan konta klienta, sumując saldo wszystkich jego kont.
 
 ### Opis wyzwalaczy
+
 - **CheckTransactionConstraints** – Wyzwalacz sprawdza poprawność danych przed wstawieniem lub aktualizowaniem rekordów w tabeli transactions. W zależności od typu transakcji (np. karta, płatność pożyczki, depozyt, przelew wewnętrzny/zewnętrzny), sprawdza, które pola muszą być puste lub wypełnione. Jeśli warunki są naruszone, generuje błąd.
 
 - **AfterInsertFailVerification** – Po dodaniu rekordu w tabeli login_history (np. po nieudanym logowaniu) wyzwalacz liczy liczbę kolejnych nieudanych prób logowania. Jeśli użytkownik osiągnie 3 nieudane próby, konto jest zablokowane.
@@ -118,6 +149,87 @@ Baza danych dobrze spełnia swoje zadanie w prostym systemie bankowym, ale możn
 
 - **UpdateAccountBalancesAfterTransaction** – Po dodaniu rekordu w tabeli transactions wyzwalacz aktualizuje saldo konta, uwzględniając różne rodzaje transakcji: płatności kartą, przelewy wewnętrzne, wypłaty, depozyty i przelewy zewnętrzne.
 
+## Wykorzystanie bazy danych w rzeczywistym projekcie
+
+Celem było zaprojektowanie aplikacji WEB banku. Pomysłem było stworzenie serwera, który byłby pośrednikiem pomiędzy frontendem a bazą danych aby obsługiwać zapytania klientów.
+
+### Użyte technologie
+
+- React JS i tailwind CSS
+- Node JS
+- oracledb - biblioteka do połączenia z bazą danych Oracle
+
+### Co się udało zaimplementować?
+
+- system logowania z weryfikacją hasła
+- wybór konta użytkownika aby sprawdzić jakie ma środki oraz tranzakcje
+- pobieranie danych osobowych użytkownika
+- sprawdzenie ilości pieniędzy na obu kontach
+- sprawdzenie podstawowych statystyk miesięcznych wydatków
+
+### Strona główna
+
+![alt text](/images/HomePage.png)
+
+### Strona logowania
+
+![alt text](/images/LoginPage.png)
+Jeżeli użytkownik podał złe dane logowania otrzymywał komunikat aby jeszcze raz wpisać hasło. Serwer zwracał wartość 0 albo wartość id_client jeżeli hasło było poprawne. Bezpieczeństwo takiego rozwiązania oczywiście było niepoważne. Aby zalogować się do UserBoard wystarczyło dla strony login postawić własny serwer który dla ścieżki http://localhost:5000/api/check-password zwracał by jakąś inną liczbę niż 0.
+
+### Zły login
+
+![alt text](/images/WrongLogin.png)
+
+### Strona indywidualna użytkownika
+
+![alt text](/images/UserBoard.png)
+
+Użytkownik mógł sprawdzić swoje ostatnie transakcje dla danego konta (wyboru dokonywał poprzez przyciski: konto {nr_id_konta}).
+Mógł sprawdzić również ile ma pieniędzy do dyspozycji oraz podsumowanie statystyk swoich ostatnich wydatków za pomocą elementu Carousel. Strona informowała również jak użytkownik się nazywa (w prawym górnym rogu).
+
+## Opis kodu i funkcji serwer.js
+
+### getOracleConnection()
+
+- Funkcja asynchroniczna, która nawiązuje połączenie z bazą danych Oracle przy użyciu dostarczonych danych logowania (użytkownik, hasło, connectString). Zwraca obiekt połączenia do bazy danych.
+
+### /api/get-transactions (GET)
+
+- Funkcja odpowiada za pobranie transakcji dla zalogowanego użytkownika. Sprawdza, czy użytkownik jest zalogowany, a następnie wykonuje zapytanie do bazy danych, aby pobrać transakcje, w których użytkownik był odbiorcą lub nadawcą.
+
+### /login (POST)
+
+- Funkcja loguje użytkownika. Zapisuje identyfikator użytkownika (userId) oraz jego adres IP, który jest pobierany z nagłówka x-forwarded-for lub req.connection.remoteAddress. Zwraca odpowiedź z komunikatem o pomyślnym logowaniu oraz adresem IP.
+
+### /api/get-fullname (GET)
+
+- Funkcja pobiera pełne imię i nazwisko klienta na podstawie jego identyfikatora (loggedInUserId) poprzez wywołanie procedury składowanej GetClientFullName w bazie danych.
+
+### /api/get-balances (GET)
+
+- Funkcja pobiera sumę sald klienta. Wywołuje procedurę GettotalBalace, która zwraca całkowity bilans konta klienta.
+
+### /api/check-password (POST)
+
+- Funkcja sprawdza poprawność hasła użytkownika. Na podstawie loginu i hasła (zakodowanego) wykonuje zapytanie w bazie danych do procedury IsPasswordHashValid, która sprawdza, czy hasło jest poprawne. Jeśli hasło jest niepoprawne, zwraca status 401, a jeśli jest poprawne – zwraca status 200 i zapisuje userId w zmiennej loggedInUserId.
+
+### /api/client-accounts (GET)
+
+- Funkcja pobiera listę kont klienta, wywołując funkcję GetClientAccounts w bazie danych. Dla zalogowanego użytkownika (loggedInUserId) zwraca dane dotyczące konta.
+
+### /api/get-summarize (GET)
+
+- Funkcja pobiera podsumowanie transakcji klienta, wywołując procedurę SummarizeTransactions, która generuje podsumowanie na podstawie transakcji powiązanych z kontem klienta.
+
+### /api/account/:accountName (GET)
+
+- Funkcja pobiera transakcje dla konkretnego konta użytkownika. Zwraca transakcje, w których konto o nazwie accountName było nadawcą lub odbiorcą.
+
+## Implementacja w React
+
+Niestety duża część danych była zapisywana w pamięci strony. Nie powinno się tak robić ze względów bezpieczeństwa, natomiast było to łatwiejsze w implementacji. Kożystaliśmy ze zwykłych funkcji fetch do pobierania danych oraz z useEffect() do odświeżania informacji.
+
 ## Autorzy
-- ***Michał Dobrowolski***
-- ***Maciej Matias***
+
+- **_Michał Dobrowolski_**
+- **_Maciej Matias_**
