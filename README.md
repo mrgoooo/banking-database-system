@@ -4,6 +4,21 @@
 
 Celem projektu było zaprojektowanie i wdrożenie prostego systemu bazodanowego, który umożliwia przechowywanie i zarządzanie danymi małego banku. System miał być funkcjonalny, wygodny w obsłudze oraz zapewniać szybki dostęp do danych. Całość została zrealizowana przy użyciu Oracle SQL/ Projekt uwzględniał podstawowe potrzeby banku, takie jak obsługa klientów, kont, transakcji, kart płatniczych oraz pożyczek.
 
+## Struktura projektu
+```
+BD1_24Z_Projekt_Z17/
+├─ triggers/            --> Definicje wywzalaczy wraz ze skryptem
+|                            |-> pozwalającym skompilować wszystkie na raz
+├─ functions/           --> Definicje funkcji wraz ze skryptem
+|                            |-> pozwalającym skompilować wszystkie na raz
+├─ backend_frontend/    --> Aplikacja internetowa prezentująca wykorzystanie bazy danych
+├─ insert_scripts/      --> Skrypty do załadowania bazy danych
+├─ images/              --> Zrzuty ekranu z aplikacji internetowej
+├─ create_db.sql        --> Skrypt DDL tworzący bazę danych
+├─ ER.png               --> Schemat encyjny
+├─ Relational.png       --> Schemat relacyjny
+├─ tests/               --> Skrypty testujące/pokazujące działanie bazy danych
+```
 ## Analiza rozwiązania bazy danych
 
 ### Mocne strony:
@@ -27,20 +42,6 @@ Celem projektu było zaprojektowanie i wdrożenie prostego systemu bazodanowego,
 
 Baza danych dobrze spełnia swoje zadanie w prostym systemie bankowym, ale można ją ulepszyć, aby lepiej radziła sobie z większą ilością danych lub z większym bankiem.
 
-```
-BD1_24Z_Projekt_Z17/
-├─ triggers/            --> Definicje wywzalaczy wraz ze skryptem
-|                            |-> pozwalającym skompilować wszystkie na raz
-├─ functions/           --> Definicje funkcji wraz ze skryptem
-|                            |-> pozwalającym skompilować wszystkie na raz
-├─ backend_frontend/    --> Aplikacja internetowa prezentująca wykorzystanie bazy danych
-├─ insert_scripts/      --> Skrypty do załadowania bazy danych
-├─ images/              --> Zrzuty ekranu z aplikacji internetowej
-├─ create_db.sql        --> Skrypt DDL tworzący bazę danych
-├─ ER.png               --> Schemat encyjny
-├─ Relational.png       --> Schemat relacyjny
-├─ tests/               --> Skrypty testujące/pokazujące działanie bazy danych
-```
 
 ## Opis implementacji
 
